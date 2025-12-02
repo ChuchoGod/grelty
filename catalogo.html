@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionCloud - Catálogo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1><a href="menu.html" style="text-decoration: none; color: inherit;">FashionCloud</a></h1>
+        </div>
+        <div class="nav-links">
+            <a href="menu.html">Menú</a>
+            <a href="carrito.html" class="cart-link">
+                🛒 Carrito <span class="badge" id="cartBadge">0</span>
+            </a>
+            <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </nav>
+    
+    <div class="catalog-container">
+        <div class="catalog-header">
+            <h2>Catálogo de Productos</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar productos..." onkeyup="filterProducts()">
+            </div>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterByCategory('all')">Todos</button>
+            <button class="filter-btn" onclick="filterByCategory('ropa')">Ropa</button>
+            <button class="filter-btn" onclick="filterByCategory('zapatos')">Zapatos</button>
+            <button class="filter-btn" onclick="filterByCategory('accesorios')">Accesorios</button>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- Los productos se cargarán dinámicamente -->
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        // Cargar productos al inicio
+        window.onload = function() {
+            loadProducts();
+            updateCartBadge();
+        };
+    </script>
+</body>
+</html>

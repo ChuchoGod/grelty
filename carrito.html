@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionCloud - Carrito</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1><a href="menu.html" style="text-decoration: none; color: inherit;">FashionCloud</a></h1>
+        </div>
+        <div class="nav-links">
+            <a href="menu.html">Menú</a>
+            <a href="catalogo.html">Catálogo</a>
+            <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </nav>
+    
+    <div class="cart-container">
+        <h2>Mi Carrito de Compras</h2>
+        
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <!-- Los items del carrito se cargarán aquí -->
+            </div>
+            
+            <div class="cart-summary">
+                <h3>Resumen del Pedido</h3>
+                
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                
+                <div class="summary-line">
+                    <span>Envío:</span>
+                    <span id="shipping">$0.00</span>
+                </div>
+                
+                <div class="summary-line total">
+                    <span><strong>Total:</strong></span>
+                    <span id="total"><strong>$0.00</strong></span>
+                </div>
+                
+                <button class="btn-primary btn-block" onclick="proceedToCheckout()">
+                    Proceder al Pago
+                </button>
+                
+                <button class="btn-secondary btn-block" onclick="location.href='catalogo.html'">
+                    Seguir Comprando
+                </button>
+            </div>
+        </div>
+        
+        <div id="emptyCart" class="empty-cart" style="display: none;">
+            <div class="empty-icon">🛒</div>
+            <h3>Tu carrito está vacío</h3>
+            <p>Agrega productos desde nuestro catálogo</p>
+            <button class="btn-primary" onclick="location.href='catalogo.html'">
+                Ir al Catálogo
+            </button>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        window.onload = function() {
+            loadCart();
+        };
+    </script>
+</body>
+</html>

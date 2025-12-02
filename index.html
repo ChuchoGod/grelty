@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionCloud - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()" style="position: fixed; top: 20px; right: 20px; z-index: 9999;">🌙</button>
+    
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <h1>FashionCloud</h1>
+                <p>Tu tienda de moda en la nube</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <h2>Iniciar Sesión</h2>
+                
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" name="remember">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                </div>
+                
+                <button type="submit" class="btn-primary">Ingresar</button>
+                
+                <div class="register-link">
+                    <p>¿No tienes cuenta? <a href="#">Regístrate aquí</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

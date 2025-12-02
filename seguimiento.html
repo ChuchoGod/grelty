@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionCloud - Seguimiento de Pedidos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1><a href="menu.html" style="text-decoration: none; color: inherit;">FashionCloud</a></h1>
+        </div>
+        <div class="nav-links">
+            <a href="menu.html">Menú</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="carrito.html">Carrito</a>
+            <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </nav>
+    
+    <div class="tracking-container">
+        <h2>Seguimiento de Pedidos</h2>
+        <p class="subtitle">Revisa el estado de tus órdenes</p>
+        
+        <div class="order-filters">
+            <button class="filter-btn active" onclick="filterOrders('all')">Todos</button>
+            <button class="filter-btn" onclick="filterOrders('preparando')">Preparando</button>
+            <button class="filter-btn" onclick="filterOrders('en-camino')">En Camino</button>
+            <button class="filter-btn" onclick="filterOrders('entregado')">Entregado</button>
+        </div>
+        
+        <div class="orders-list" id="ordersList">
+            <!-- Los pedidos se cargarán aquí -->
+        </div>
+        
+        <div id="noOrders" class="empty-state" style="display: none;">
+            <div class="empty-icon">📦</div>
+            <h3>No tienes pedidos aún</h3>
+            <p>Realiza tu primera compra en nuestro catálogo</p>
+            <button class="btn-primary" onclick="location.href='catalogo.html'">
+                Ir al Catálogo
+            </button>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        window.onload = function() {
+            loadOrders();
+        };
+    </script>
+</body>
+</html>
